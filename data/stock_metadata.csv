@@ -1,0 +1,13 @@
+ticker,company_name,sector
+AAPL,Apple Inc.,Technology
+MSFT,Microsoft Corporation,Technology
+NVDA,NVIDIA Corporation,Technology
+JNJ,Johnson & Johnson,Healthcare
+UNH,UnitedHealth Group,Healthcare
+PFE,Pfizer Inc.,Healthcare
+KO,The Coca-Cola Company,Consumer Defensive
+PG,Procter & Gamble,Consumer Defensive
+WMT,Walmart Inc.,Consumer Defensive
+JPM,JPMorgan Chase & Co.,Financial Services
+V,Visa Inc.,Financial Services
+BAC,Bank of America Corporation,Financial Services
