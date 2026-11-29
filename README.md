@@ -22,6 +22,12 @@ The project is divided into two equal workloads. Each person owns one complete s
 - [ ] Add automated tests for the models, service operations, and health-check behavior.
 - [ ] Document setup and API usage for the completed work.
 
+#### Current deliverable: backend setup
+
+Branch: `codex/workload-a-setup`
+
+This first small deliverable covers only the FastAPI application skeleton, environment settings, CORS, basic error handling, `/`, `/health`, `/docs`, and setup tests. Database models and service/monitoring features are intentionally deferred to later pull requests.
+
 ### Workload B — Thet Paing Htoo
 
 - [ ] Create the user-facing project layout and navigation.
