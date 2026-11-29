@@ -48,6 +48,10 @@ Branch 6: `incidentTracking`
 
 The sixth small deliverable adds incident creation for down transitions, recovery resolution with downtime, `GET /api/incidents`, active/resolved filtering, and incident tests. Scheduled checks and alerts remain deferred to later pull requests.
 
+Branch 7: `scheduledChecks`
+
+The seventh small deliverable adds due-service selection and a callable scheduled-check job that checks only enabled services whose intervals have elapsed. Alert delivery remains deferred to the next pull request.
+
 ### Workload B — Thet Paing Htoo
 
 - [ ] Create the user-facing project layout and navigation.
