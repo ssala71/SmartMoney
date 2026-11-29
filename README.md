@@ -24,7 +24,7 @@ The project is divided into two equal workloads. Each person owns one complete s
 
 #### Current deliverable: backend setup
 
-Branch: `codex/workloadABackendSetup`
+Branch: `codex/backendSetup`
 
 This first small deliverable covers only the FastAPI application skeleton, environment settings, CORS, basic error handling, `/`, `/health`, `/docs`, and setup tests. Database models and service/monitoring features are intentionally deferred to later pull requests.
 
@@ -62,13 +62,13 @@ Every branch name must describe the workload and the change it contains, using c
 
 Suggested branch names:
 
-- `codex/workloadABackendSetup`
-- `codex/workloadADatabaseModels`
-- `codex/workloadAServiceRoutes`
-- `codex/workloadAHealthChecks`
-- `codex/workloadBInterfaceLayout`
-- `codex/workloadBServiceManagement`
-- `codex/workloadBStatusDashboard`
+- `codex/backendSetup`
+- `codex/databaseModels`
+- `codex/serviceRoutes`
+- `codex/healthChecks`
+- `codex/interfaceLayout`
+- `codex/serviceManagement`
+- `codex/statusDashboard`
 
 The branch name should make it possible to understand the change without opening the pull request.
 
