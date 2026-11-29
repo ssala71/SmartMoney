@@ -1,10 +1,12 @@
+from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..database import get_db
 from .. import monitoring
-from ..models import HealthCheck, Service, ServiceStatus
+from ..models import HealthCheck, Incident, Service, ServiceStatus
 from ..schemas import HealthCheckRead, ServiceCreate, ServiceRead, ServiceUpdate
 
 router = APIRouter(prefix="/api/services", tags=["services"])
@@ -74,6 +76,7 @@ def service_history(
 async def check_service(service_id: int, db: Session = Depends(get_db)):
     service = get_service_or_404(service_id, db)
     result = await monitoring.perform_http_check(service)
+    previous_status = service.status
     health_check = HealthCheck(
         service_id=service.id,
         status=result.status,
@@ -86,6 +89,17 @@ async def check_service(service_id: int, db: Session = Depends(get_db)):
         service.consecutive_failures += 1
     else:
         service.consecutive_failures = 0
+    active_incident = db.scalars(
+        select(Incident)
+        .where(Incident.service_id == service.id, Incident.resolved_at.is_(None))
+        .order_by(Incident.started_at.desc())
+    ).first()
+    if result.status == ServiceStatus.DOWN and active_incident is None:
+        db.add(Incident(service_id=service.id, reason=result.error_message or "Health check failed"))
+    elif result.status != ServiceStatus.DOWN and previous_status == ServiceStatus.DOWN and active_incident is not None:
+        resolved_at = datetime.utcnow()
+        active_incident.resolved_at = resolved_at
+        active_incident.duration_seconds = (resolved_at - active_incident.started_at).total_seconds()
     db.add(health_check)
     db.commit()
     db.refresh(health_check)

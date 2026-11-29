@@ -8,6 +8,7 @@ from .config import settings
 from .database import Base, engine
 from . import models  # noqa: F401 - registers models before table creation
 from .routes.services import router as services_router
+from .routes.incidents import router as incidents_router
 
 
 @asynccontextmanager
@@ -26,6 +27,7 @@ app.add_middleware(
 )
 
 app.include_router(services_router)
+app.include_router(incidents_router)
 
 
 @app.exception_handler(Exception)

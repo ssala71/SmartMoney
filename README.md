@@ -44,6 +44,10 @@ Branch 5: `healthCheckHistory`
 
 The fifth small deliverable adds `GET /api/services/{id}/history`, newest-first ordering, result limits, missing-service handling, and history tests. Incident tracking remains deferred to the next pull request.
 
+Branch 6: `incidentTracking`
+
+The sixth small deliverable adds incident creation for down transitions, recovery resolution with downtime, `GET /api/incidents`, active/resolved filtering, and incident tests. Scheduled checks and alerts remain deferred to later pull requests.
+
 ### Workload B — Thet Paing Htoo
 
 - [ ] Create the user-facing project layout and navigation.
