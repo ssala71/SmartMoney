@@ -56,6 +56,10 @@ Branch 8: `serviceAlerts`
 
 The eighth small deliverable adds Discord webhook down/recovery notifications, transition-based duplicate prevention, alert integration for manual and scheduled checks, and alert tests. Final backend quality work remains for the last pull request.
 
+Branch 9: `backendQuality`
+
+The ninth and final Workload A deliverable adds backend setup/API documentation and focused tests for successful responses, slow responses, timeouts, connection errors, repeated failures, recovery, and incident behavior. Workload A is complete after this branch.
+
 ### Workload B — Thet Paing Htoo
 
 - [ ] Create the user-facing project layout and navigation.
