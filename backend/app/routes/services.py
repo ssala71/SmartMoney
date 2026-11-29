@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -52,6 +52,22 @@ def delete_service(service_id: int, db: Session = Depends(get_db)):
     db.delete(service)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get("/{service_id}/history", response_model=list[HealthCheckRead])
+def service_history(
+    service_id: int,
+    limit: int = Query(default=50, ge=1, le=100),
+    db: Session = Depends(get_db),
+):
+    get_service_or_404(service_id, db)
+    statement = (
+        select(HealthCheck)
+        .where(HealthCheck.service_id == service_id)
+        .order_by(HealthCheck.checked_at.desc(), HealthCheck.id.desc())
+        .limit(limit)
+    )
+    return db.scalars(statement).all()
 
 
 @router.post("/{service_id}/check", response_model=HealthCheckRead)
