@@ -63,3 +63,30 @@ def test_check_route_records_health_check(monkeypatch):
     assert checked.status_code == 200
     assert checked.json()["status"] == "healthy"
     assert checked.json()["http_status_code"] == 200
+
+
+def test_history_returns_newest_checks_first(monkeypatch):
+    created = client.post("/api/services", json={"name": "Example", "url": "https://example.com"})
+    service_id = created.json()["id"]
+
+    async def healthy(_service):
+        return monitoring.CheckResult(ServiceStatus.HEALTHY, 25.0, 200)
+
+    async def degraded(_service):
+        return monitoring.CheckResult(ServiceStatus.DEGRADED, 1200.0, 200)
+
+    monkeypatch.setattr(monitoring, "perform_http_check", healthy)
+    first = client.post(f"/api/services/{service_id}/check")
+    monkeypatch.setattr(monitoring, "perform_http_check", degraded)
+    second = client.post(f"/api/services/{service_id}/check")
+
+    history = client.get(f"/api/services/{service_id}/history?limit=1")
+    assert history.status_code == 200
+    assert len(history.json()) == 1
+    assert history.json()[0]["id"] == second.json()["id"]
+    assert history.json()[0]["status"] == "degraded"
+    assert first.json()["id"] != second.json()["id"]
+
+
+def test_history_for_missing_service_returns_404():
+    assert client.get("/api/services/999/history").status_code == 404

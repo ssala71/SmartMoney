@@ -40,6 +40,10 @@ Branch 4: `healthChecks`
 
 The fourth small deliverable adds HTTPX health checks, response-time and HTTP-status classification, timeout/connection-error handling, `POST /api/services/{id}/check`, and health-check tests. Incident creation and history endpoints remain deferred to later pull requests.
 
+Branch 5: `healthCheckHistory`
+
+The fifth small deliverable adds `GET /api/services/{id}/history`, newest-first ordering, result limits, missing-service handling, and history tests. Incident tracking remains deferred to the next pull request.
+
 ### Workload B — Thet Paing Htoo
 
 - [ ] Create the user-facing project layout and navigation.
