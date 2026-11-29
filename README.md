@@ -1,86 +1,156 @@
-# SmartMoney: Stock Portfolio Suggestion Engine
+# Service Monitor
 
-SmartMoney is an educational Streamlit application that analyzes a saved snapshot of historical stock prices and suggests a four-stock portfolio based on a selected risk profile. It does not buy, sell, or execute trades, and it does not call an AI API at runtime.
+An asynchronous two-person project for monitoring services, recording health checks, tracking incidents, and presenting service status through a React dashboard.
 
-## Confirmed project decisions
+## Team Members
 
-- Technology: Streamlit, Python, pandas, NumPy, Plotly, and yfinance.
-- Stock universe: AAPL, MSFT, NVDA, JNJ, UNH, PFE, KO, PG, WMT, JPM, V, and BAC.
-- Data: read a reproducible CSV snapshot at runtime; refresh it only through the download script.
-- Scope: create the application, README, and tests. The report, presentation, screenshots, and Loom recording are not part of the current implementation.
-- Title: **SmartMoney: Stock Portfolio Suggestion Engine**.
+| Role | Team member |
+| --- | --- |
+| Workload A owner | Samuel Salazar |
+| Workload B owner | Thet Paing Htoo |
 
-## Two-person asynchronous work split
+## Collaboration and branch workflow
 
-Work is divided into independent pull requests so Person A and Person B can work asynchronously. Each PR must pass the checks below and must be reviewed before it is merged into `main`.
+Samuel Salazar is Person A and owns the main, essential workload. Thet Paing Htoo is Person B and owns the remaining workload. The split is based on deliverables rather than frontend/backend roles.
 
-### Person A — essential implementation (active work)
+Each section must be completed on its own branch and submitted as a pull request. Before every merge into `main`:
 
-Person A owns the minimum working product:
+1. The branch owner lists what changed.
+2. The branch owner provides test output and a working preview or API test version.
+3. The project owner reviews the result and requests any changes.
+4. The branch is merged only after explicit approval.
 
-1. Streamlit interface and educational disclaimer.
-2. Saved-data loading and validation.
-3. Stock metrics, risk-profile scoring, deterministic sector selection, and allocations.
-4. Portfolio comparison and 10% decline scenario.
-5. Input validation and automated tests.
-6. Reproducible sample dataset plus the optional yfinance refresh script.
+Work is asynchronous. Person B’s workload remains separate and untouched while Person A completes the main workload. No branch is silently merged.
 
-This is the essential track being implemented first.
-
-### Person B — follow-up work (intentionally untouched)
-
-Person B owns the remaining project deliverables and should work in separate branches after Person A’s foundation is merged:
-
-1. Final report PDF.
-2. Presentation slides.
-3. Calculation-verification document.
-4. Screenshots and final visual polish.
-5. AI-use disclosure details and the recorded Loom URL.
-
-No Person B files are being created or modified in the current implementation.
-
-## Branch and pull-request protocol
-
-Every section must be completed on its own branch and merged into `main` only after review. Recommended branch names are:
+Recommended branches:
 
 - `codex/person-a-foundation`
-- `codex/person-a-ui`
-- `codex/person-a-tests`
-- `codex/person-b-report`
-- `codex/person-b-presentation`
+- `codex/person-a-monitoring`
+- `codex/person-a-alerts`
+- `codex/person-b-follow-up`
 
-For every pull request:
+## Task Assignments
 
-1. Keep the change focused on one section.
-2. Run `pytest` and the relevant Streamlit smoke check locally.
-3. Include a summary of changed files, test output, and known limitations.
-4. Provide a test version or preview for review.
-5. Pause before merging and ask the project owner what changed and whether anything should be revised.
-6. Merge only after the project owner explicitly approves the preview.
+### Workload A — Samuel Salazar
 
-The agent must not silently merge a branch. The review gate applies to every branch, including this initial essential implementation branch.
+**Main and essential workload**
 
-## Run locally
+Samuel owns the essential work required to make the complete first prototype usable: setup, data models, API routes, monitoring, incidents, scheduled checks, alerts, quality checks, and documentation.
+
+#### Backend Setup
+
+From the repository root:
 
 ```powershell
-python -m venv .venv
+cd backend
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pytest
-streamlit run app.py
+Copy-Item .env.example .env
+uvicorn app.main:app --reload
 ```
 
-The application reads `data/stock_prices.csv` and `data/stock_metadata.csv`; it does not download data when the app starts. To refresh the snapshot deliberately, run `python scripts/download_data.py`.
+The API is available at `http://localhost:8000`, with interactive documentation at `http://localhost:8000/docs`. Set `DISCORD_WEBHOOK_URL` in `backend/.env` to enable Discord down and recovery notifications. Keep webhook credentials out of Git and rotate any webhook that has been exposed publicly.
 
-## Data and calculation notes
+Run the backend test suite from `backend` with:
 
-The included sample data is deterministic so tests and previews work without network access. A refreshed snapshot records its exact date range in `data/stock_metadata.csv`. The app calculates historical return, annualized volatility, normalized return/stability scores, profile-specific scores, weighted portfolio return, equal-weight comparison, and the uniform 10% decline scenario.
+```powershell
+pytest
+```
 
-## Limitations and disclaimer
+#### Initial Setup
 
-Historical returns do not predict future performance. One year of data is limited, volatility is only an estimate of risk, and the calculations exclude taxes, fees, slippage, and other real-world constraints. Allocations assume fractional dollars. This application is educational only and is not financial advice.
+- [x] Create the FastAPI project
+- [x] Create the Python virtual environment
+- [x] Add environment-variable settings
+- [x] Add CORS for the React development server
+- [x] Add basic error handling
+- [x] Confirm the `/`, `/health`, and `/docs` endpoints work
 
-## Loom
+#### Database
 
-Loom Video: [Add Loom URL here]
+- [x] Install SQLAlchemy
+- [x] Create the SQLite database engine and session dependency
+- [x] Create the `Service` model
+- [x] Create the `HealthCheck` model
+- [x] Create the `Incident` model
+- [x] Initialize the SQLite database tables
 
+Database migrations are not required for the first prototype. SQLite tables are initialized with SQLAlchemy when the backend starts.
+
+#### API Routes
+
+- [x] Create `POST /api/services`
+- [x] Create `GET /api/services`
+- [x] Create `GET /api/services/{id}`
+- [x] Create `PATCH /api/services/{id}`
+- [x] Create `DELETE /api/services/{id}`
+- [x] Create `POST /api/services/{id}/check`
+- [x] Create `GET /api/services/{id}/history`
+- [x] Create `GET /api/incidents`
+
+#### Monitoring Engine
+
+- [x] Create the HTTP health-check service using HTTPX
+- [x] Measure response time
+- [x] Record HTTP status codes
+- [x] Handle timeouts and connection errors
+- [x] Create the status enum
+- [x] Implement `HEALTHY`, `DEGRADED`, and `DOWN` rules
+- [x] Track consecutive failures
+- [x] Create incidents when a service goes down
+- [x] Close incidents when a service recovers
+- [x] Calculate downtime
+
+#### Background Work and Alerts
+
+- [x] Create the scheduled-check job
+- [x] Check only services that are enabled and due for a check
+- [x] Prevent duplicate alerts for the same incident
+- [x] Connect a Slack or Discord webhook
+- [x] Send a down notification
+- [x] Send a recovery notification
+
+#### Backend Quality
+
+- [x] Test successful responses
+- [x] Test slow responses
+- [x] Test timeouts
+- [x] Test repeated failures
+- [x] Test recovery behavior
+- [x] Test incident creation and resolution
+- [x] Document backend setup instructions
+
+### Workload B — Thet Paing Htoo
+
+**Remaining follow-up workload**
+
+Thet owns the remaining improvements and deliverables after Workload A is complete. This section is intentionally left untouched while Samuel completes the main workload.
+
+#### Follow-up deliverables
+
+- [ ] Review the completed Workload A prototype
+- [ ] Improve the user interface and presentation
+- [ ] Add remaining project polish and supporting deliverables
+- [ ] Extend tests where needed
+- [ ] Document Workload B setup and results
+
+## API Contract
+
+The backend and frontend must agree on request and response formats before implementation. The shared contract is maintained in `docs/api-contract.md`.
+
+### Example service request
+
+```json
+{
+  "name": "Example API",
+  "url": "https://example.com/health",
+  "interval_seconds": 60,
+  "timeout_seconds": 10,
+  "slow_response_ms": 1000,
+  "enabled": true
+}
+```
+
+## Security
+
+Never commit `.env` files, webhook URLs, API keys, or other credentials. Use `.env.example` for safe configuration documentation only.
