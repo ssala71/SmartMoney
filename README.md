@@ -32,6 +32,10 @@ Branch 2: `databaseModels`
 
 The second small deliverable adds SQLAlchemy, the SQLite engine and session dependency, the `Service`, `HealthCheck`, and `Incident` models, automatic table initialization, and database tests. Service routes and monitoring behavior remain deferred to later pull requests.
 
+Branch 3: `serviceRoutes`
+
+The third small deliverable adds service request/response schemas and the `POST`, `GET`, `PATCH`, and `DELETE` service routes with CRUD and validation tests. Health-check execution and incident behavior remain deferred to later pull requests.
+
 ### Workload B — Thet Paing Htoo
 
 - [ ] Create the user-facing project layout and navigation.

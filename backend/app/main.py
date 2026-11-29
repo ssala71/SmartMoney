@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from .config import settings
 from .database import Base, engine
 from . import models  # noqa: F401 - registers models before table creation
+from .routes.services import router as services_router
 
 
 @asynccontextmanager
@@ -23,6 +24,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(services_router)
 
 
 @app.exception_handler(Exception)
