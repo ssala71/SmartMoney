@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .models import HealthCheck, Service, ServiceStatus
-from . import monitoring
+from . import alerts, monitoring
 
 
 def get_due_services(db: Session, now: datetime | None = None) -> list[Service]:
@@ -26,6 +26,7 @@ async def run_scheduled_checks(db: Session, now: datetime | None = None) -> int:
     checked_count = 0
     for service in get_due_services(db, now):
         result = await monitoring.perform_http_check(service)
+        await alerts.notify_status_change(service, result, service.status)
         db.add(HealthCheck(
             service_id=service.id,
             status=result.status,

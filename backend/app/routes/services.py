@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from .. import monitoring
+from .. import alerts, monitoring
 from ..models import HealthCheck, Incident, Service, ServiceStatus
 from ..schemas import HealthCheckRead, ServiceCreate, ServiceRead, ServiceUpdate
 
@@ -77,6 +77,7 @@ async def check_service(service_id: int, db: Session = Depends(get_db)):
     service = get_service_or_404(service_id, db)
     result = await monitoring.perform_http_check(service)
     previous_status = service.status
+    await alerts.notify_status_change(service, result, previous_status)
     health_check = HealthCheck(
         service_id=service.id,
         status=result.status,

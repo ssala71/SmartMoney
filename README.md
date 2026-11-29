@@ -52,6 +52,10 @@ Branch 7: `scheduledChecks`
 
 The seventh small deliverable adds due-service selection and a callable scheduled-check job that checks only enabled services whose intervals have elapsed. Alert delivery remains deferred to the next pull request.
 
+Branch 8: `serviceAlerts`
+
+The eighth small deliverable adds Discord webhook down/recovery notifications, transition-based duplicate prevention, alert integration for manual and scheduled checks, and alert tests. Final backend quality work remains for the last pull request.
+
 ### Workload B — Thet Paing Htoo
 
 - [ ] Create the user-facing project layout and navigation.
