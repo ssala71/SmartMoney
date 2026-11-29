@@ -22,11 +22,23 @@ The project is divided into two equal workloads. Each person owns one complete s
 - [ ] Add automated tests for the models, service operations, and health-check behavior.
 - [ ] Document setup and API usage for the completed work.
 
-#### Current deliverable: backend setup
+#### Completed deliverables
 
-Branch: `backendSetup`
+Branch 1: `backendSetup`
 
-This first small deliverable covers only the FastAPI application skeleton, environment settings, CORS, basic error handling, `/`, `/health`, `/docs`, and setup tests. Database models and service/monitoring features are intentionally deferred to later pull requests.
+The first small deliverable covered the FastAPI application skeleton, environment settings, CORS, basic error handling, `/`, `/health`, `/docs`, and setup tests.
+
+Branch 2: `databaseModels`
+
+The second small deliverable adds SQLAlchemy, the SQLite engine and session dependency, the `Service`, `HealthCheck`, and `Incident` models, automatic table initialization, and database tests. Service routes and monitoring behavior remain deferred to later pull requests.
+
+Branch 3: `serviceRoutes`
+
+The third small deliverable adds service request/response schemas and the `POST`, `GET`, `PATCH`, and `DELETE` service routes with CRUD and validation tests. Health-check execution and incident behavior remain deferred to later pull requests.
+
+Branch 4: `healthChecks`
+
+The fourth small deliverable adds HTTPX health checks, response-time and HTTP-status classification, timeout/connection-error handling, `POST /api/services/{id}/check`, and health-check tests. Incident creation and history endpoints remain deferred to later pull requests.
 
 ### Workload B — Thet Paing Htoo
 
