@@ -24,7 +24,7 @@ The project is divided into two equal workloads. Each person owns one complete s
 
 #### Current deliverable: backend setup
 
-Branch: `codex/workload-a-backend-setup`
+Branch: `codex/workloadABackendSetup`
 
 This first small deliverable covers only the FastAPI application skeleton, environment settings, CORS, basic error handling, `/`, `/health`, `/docs`, and setup tests. Database models and service/monitoring features are intentionally deferred to later pull requests.
 
@@ -58,17 +58,17 @@ Example service request:
 
 Each person works independently on branches. Split a workload into additional branches when useful, but keep each branch focused on one section.
 
-Every branch name must describe the workload and the change it contains. Use the format `codex/<workload>-<specific-change>`; avoid generic names such as `test`, `updates`, or `new-feature`.
+Every branch name must describe the workload and the change it contains, using camelCase after the `codex/` prefix. Use the format `codex/<descriptiveCamelCaseName>`; avoid generic names such as `test`, `updates`, or `newFeature`.
 
 Suggested branch names:
 
-- `codex/workload-a-backend-setup`
-- `codex/workload-a-database-models`
-- `codex/workload-a-service-routes`
-- `codex/workload-a-health-checks`
-- `codex/workload-b-interface-layout`
-- `codex/workload-b-service-management`
-- `codex/workload-b-status-dashboard`
+- `codex/workloadABackendSetup`
+- `codex/workloadADatabaseModels`
+- `codex/workloadAServiceRoutes`
+- `codex/workloadAHealthChecks`
+- `codex/workloadBInterfaceLayout`
+- `codex/workloadBServiceManagement`
+- `codex/workloadBStatusDashboard`
 
 The branch name should make it possible to understand the change without opening the pull request.
 
