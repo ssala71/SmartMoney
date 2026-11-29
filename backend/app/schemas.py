@@ -48,3 +48,14 @@ class HealthCheckRead(BaseModel):
     response_time_ms: float | None
     http_status_code: int | None
     error_message: str | None
+
+
+class IncidentRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    service_id: int
+    started_at: datetime
+    resolved_at: datetime | None
+    duration_seconds: float | None
+    reason: str | None
