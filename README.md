@@ -36,6 +36,10 @@ Branch 3: `serviceRoutes`
 
 The third small deliverable adds service request/response schemas and the `POST`, `GET`, `PATCH`, and `DELETE` service routes with CRUD and validation tests. Health-check execution and incident behavior remain deferred to later pull requests.
 
+Branch 4: `healthChecks`
+
+The fourth small deliverable adds HTTPX health checks, response-time and HTTP-status classification, timeout/connection-error handling, `POST /api/services/{id}/check`, and health-check tests. Incident creation and history endpoints remain deferred to later pull requests.
+
 ### Workload B — Thet Paing Htoo
 
 - [ ] Create the user-facing project layout and navigation.

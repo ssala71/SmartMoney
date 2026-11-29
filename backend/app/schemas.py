@@ -36,3 +36,15 @@ class ServiceRead(BaseModel):
     status: ServiceStatus
     consecutive_failures: int
     created_at: datetime
+
+
+class HealthCheckRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    service_id: int
+    checked_at: datetime
+    status: ServiceStatus
+    response_time_ms: float | None
+    http_status_code: int | None
+    error_message: str | None

@@ -3,8 +3,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..models import Service
-from ..schemas import ServiceCreate, ServiceRead, ServiceUpdate
+from .. import monitoring
+from ..models import HealthCheck, Service, ServiceStatus
+from ..schemas import HealthCheckRead, ServiceCreate, ServiceRead, ServiceUpdate
 
 router = APIRouter(prefix="/api/services", tags=["services"])
 
@@ -51,3 +52,25 @@ def delete_service(service_id: int, db: Session = Depends(get_db)):
     db.delete(service)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/{service_id}/check", response_model=HealthCheckRead)
+async def check_service(service_id: int, db: Session = Depends(get_db)):
+    service = get_service_or_404(service_id, db)
+    result = await monitoring.perform_http_check(service)
+    health_check = HealthCheck(
+        service_id=service.id,
+        status=result.status,
+        response_time_ms=result.response_time_ms,
+        http_status_code=result.http_status_code,
+        error_message=result.error_message,
+    )
+    service.status = result.status
+    if result.status == ServiceStatus.DOWN:
+        service.consecutive_failures += 1
+    else:
+        service.consecutive_failures = 0
+    db.add(health_check)
+    db.commit()
+    db.refresh(health_check)
+    return health_check
